@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Lumio Innovations — Consumer electronics and precision charging accessories under the brand Andrix." />
-  <title>Lumio Innovations | Brand: Andrix</title>
+  <meta name="description" content="WAHT by Lumio Innovations — High-wattage USB-C to USB-C cables, Ultra High-Speed HDMI cables, USB-C to DisplayPort (DP), DisplayPort cables, and precision desk connectivity accessories." />
+  <title>WAHT by Lumio Innovations | Power Delivery &amp; Display Connectivity Hardware</title>
   <style>
     :root {
       --bg: #ffffff;
       --surface: #f8fafc;
-      --surface-dark: #0f172a;
+      --surface-alt: #f1f5f9;
+      --dark-bg: #070b14;
+      --dark-surface: #0f172a;
+      --dark-card: #131c31;
+      --dark-border: #1e293b;
       --text: #0f172a;
       --text-muted: #475569;
+      --text-light: #f8fafc;
+      --text-light-muted: #94a3b8;
       --border: #e2e8f0;
       --accent: #2563eb;
-      --accent-dark: #1d4ed8;
-      --badge-bg: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --radius: 14px;
     }
 
     * {
@@ -32,32 +41,33 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
       background-color: var(--bg);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navigation */
+    /* Sticky Glass Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-border);
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 74px;
+      gap: 16px;
     }
 
     .brand-lockup {
@@ -65,79 +75,126 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--text-light);
     }
 
-    .brand-name {
-      font-weight: 700;
-      font-size: 1.125rem;
-      letter-spacing: -0.02em;
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .brand-sub {
-      display: block;
-      font-size: 0.75rem;
+    .brand-waht {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .brand-divider {
+      color: #475569;
+      font-weight: 300;
+    }
+
+    .brand-lumio {
+      font-size: 0.85rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-light-muted);
     }
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      align-items: center;
+      gap: 26px;
       list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.9375rem;
+      color: var(--text-light-muted);
+      font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
+      color: #ffffff;
     }
 
-    /* Hero */
+    .nav-cta {
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Dark Hardware Hero */
     .hero {
-      padding: 88px 0 76px;
-      background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 78% 25%, rgba(37, 99, 235, 0.24), transparent 48%),
+                  radial-gradient(circle at 18% 80%, rgba(56, 189, 248, 0.12), transparent 42%),
+                  var(--dark-bg);
+      color: var(--text-light);
+      padding: 88px 0 74px;
+      border-bottom: 1px solid var(--dark-border);
     }
 
-    .pill {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--accent);
-      font-size: 0.8125rem;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan);
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
     }
 
-    .pill-dot {
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
-      line-height: 1.15;
+      font-size: clamp(2.2rem, 4.3vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.12;
       letter-spacing: -0.03em;
-      max-width: 760px;
       margin-bottom: 20px;
     }
 
+    .hero h1 span {
+      background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .hero p {
-      font-size: 1.125rem;
-      color: var(--text-muted);
-      max-width: 640px;
+      font-size: 1.08rem;
+      color: var(--text-light-muted);
+      max-width: 590px;
       margin-bottom: 32px;
     }
 
@@ -145,14 +202,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
+      margin-bottom: 40px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
-      border-radius: 8px;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
       font-size: 0.9375rem;
       font-weight: 600;
       text-decoration: none;
@@ -162,196 +221,576 @@
     .btn-primary {
       background: var(--accent);
       color: #ffffff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
     }
 
     .btn-primary:hover {
-      background: var(--accent-dark);
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-outline-dark {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      border: 1px solid #334155;
     }
 
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
-      background: var(--surface);
+    .btn-outline-dark:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: #475569;
     }
 
-    /* Sections */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .metric span {
+      font-size: 0.8125rem;
+      color: var(--text-light-muted);
+    }
+
+    /* Hero Hardware Telemetry Card */
+    .telemetry-card {
+      background: linear-gradient(160deg, #131c31 0%, #0b1120 100%);
+      border: 1px solid #26334d;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .telemetry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light-muted);
+    }
+
+    .live-badge {
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    .led-screen {
+      background: #050810;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.08);
+    }
+
+    .led-brand {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .led-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 2.9rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+      line-height: 1.1;
+    }
+
+    .led-sub {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .telemetry-rows {
+      display: grid;
+      gap: 9px;
+      font-size: 0.84rem;
+    }
+
+    .t-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .t-row span:first-child {
+      color: var(--text-light-muted);
+    }
+
+    .t-row span:last-child {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Standard Section Layout */
     section {
-      padding: 72px 0;
+      padding: 84px 0;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 48px;
     }
 
     .section-label {
-      font-size: 0.8125rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--accent);
       margin-bottom: 10px;
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 14px;
     }
 
     .section-desc {
+      font-size: 1.05rem;
       color: var(--text-muted);
-      max-width: 660px;
-      margin-bottom: 40px;
     }
 
-    /* Cards & Grids */
-    .grid-3 {
+    /* Product Lineup Grid */
+    .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 24px;
     }
 
-    .card {
-      background: var(--surface);
+    .product-card {
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .card h3 {
-      font-size: 1.0625rem;
-      margin-bottom: 8px;
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
     }
 
-    .card p {
-      font-size: 0.9375rem;
+    .product-card.featured {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .product-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tag-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
       color: var(--text-muted);
     }
 
-    /* Product Showcase */
-    .product-section {
+    .product-card.featured .tag-chip {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .product-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .product-card p {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .mini-specs {
+      list-style: none;
+      border-top: 1px solid var(--surface-alt);
+      padding-top: 14px;
+      display: grid;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .mini-specs li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-specs li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Engineering Pillars */
+    .engineering-band {
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .product-grid {
+    .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
-      align-items: center;
-    }
-
-    .product-visual {
-      background: var(--surface-dark);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 40px 32px;
-      text-align: center;
-      border: 1px solid #1e293b;
-    }
-
-    .andrix-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #60a5fa;
-      margin-bottom: 16px;
-    }
-
-    .watt-readout {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 2.75rem;
-      font-weight: 700;
-      color: #38bdf8;
-      letter-spacing: 0.04em;
-      margin: 12px 0;
-    }
-
-    .product-visual p {
-      color: #94a3b8;
-      font-size: 0.875rem;
-    }
-
-    .spec-list {
-      list-style: none;
-      margin-top: 24px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .spec-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .spec-check {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 24px;
     }
 
-    .contact-item {
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .pillar-card {
       background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
     }
 
-    .contact-item strong {
-      display: block;
-      font-size: 0.875rem;
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.925rem;
       color: var(--text-muted);
+    }
+
+    /* Flagship & Spec Matrix Section */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .product-media-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .product-stage {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .stage-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+
+    .stage-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
-    .contact-item a,
-    .contact-item span {
-      font-size: 1rem;
+    .stage-sub {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .compat-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .compat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .compat-pill {
+      padding: 6px 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 24px;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      width: 38%;
+      color: var(--text-muted);
       font-weight: 600;
+      background: #fcfcfd;
+    }
+
+    .spec-table td {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* FAQ Accordion */
+    .faq-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-list {
+      max-width: 840px;
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .contact-card small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .contact-card a,
+    .contact-card p {
+      font-size: 1rem;
+      font-weight: 700;
       color: var(--text);
       text-decoration: none;
       word-break: break-word;
     }
 
-    .contact-item a:hover {
+    .contact-card a:hover {
+      color: var(--accent);
+    }
+
+    .contact-sub-links {
+      margin-top: 10px;
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .contact-sub-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--accent);
     }
 
     /* Footer */
     footer {
-      background: var(--surface-dark);
-      color: #94a3b8;
-      padding: 40px 0;
+      background: var(--dark-bg);
+      color: var(--text-light-muted);
+      padding: 48px 0 36px;
+      border-top: 1px solid var(--dark-border);
       font-size: 0.875rem;
     }
 
-    .footer-inner {
+    .footer-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 16px;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--dark-border);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand-title {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
       align-items: center;
     }
 
-    .footer-brand {
-      color: #ffffff;
-      font-weight: 600;
+    .footer-links a {
+      color: var(--text-light-muted);
+      text-decoration: none;
     }
 
-    @media (max-width: 640px) {
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8125rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .product-layout {
+        grid-template-columns: 1fr;
+      }
       .nav-links {
         display: none;
       }
@@ -363,102 +802,368 @@
 </head>
 <body>
 
-  <!-- Header & Navigation -->
+  <!-- Navigation Header -->
   <header>
     <div class="container nav">
       <a href="#" class="brand-lockup">
-        <!-- REPLACE: Swap this SVG placeholder with <img src="assets/lumio-logo.png" alt="Lumio Innovations" height="36"> once uploaded -->
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="8" fill="#2563EB"/>
-          <path d="M12 10V26H24" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="23" cy="13" r="2.5" fill="#93C5FD"/>
+        <!-- REPLACE: Swap this SVG placeholder with your WAHT / Lumio Innovations logo file (e.g., <img src="assets/waht-logo.png" alt="WAHT by Lumio Innovations" height="38">) -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect width="38" height="38" rx="9" fill="#2563EB"/>
+          <path d="M8.5 13L13.5 25L19 16L24.5 25L29.5 13" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div>
-          <!-- REPLACE: Update to "Lumio Innovations Private Limited" once COI is issued -->
-          <span class="brand-name">Lumio Innovations</span>
-          <span class="brand-sub">Home of Andrix</span>
+        <div class="brand-title-row">
+          <span class="brand-waht">WAHT</span>
+          <span class="brand-divider">|</span>
+          <!-- REPLACE: Update to "Lumio Innovations Pvt. Ltd." once incorporation completes -->
+          <span class="brand-lumio">by Lumio Innovations</span>
         </div>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#product">Andrix Flagship</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#flagship">WAHT 100W</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-cta">Partner &amp; Contact</a></li>
       </ul>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="container">
-      <div class="pill">
-        <span class="pill-dot"></span>
-        Launching Soon in India
+    <div class="container hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          Power &amp; Display Connectivity &bull; By Lumio Innovations
+        </div>
+        <h1>Hardware Built for <span>What Powers &amp; Connects Your Desk.</span></h1>
+        <p>
+          Meet <strong>WAHT</strong>—a consumer electronics brand by <strong>Lumio Innovations</strong> crafting high-wattage USB-C charging cables, Ultra High-Speed HDMI cables, DisplayPort interconnects, and workstation accessories engineered for clean power and crystal-clear display output.
+        </p>
+        <div class="cta-group">
+          <a href="#products" class="btn btn-primary">Explore Product Lineup</a>
+          <a href="mailto:sourcing@lumioinnovations.com?subject=OEM%20%2F%20Trade%20Inquiry%20-%20WAHT%20%7C%20Lumio%20Innovations" class="btn btn-outline-dark">
+            OEM &amp; Trade Inquiries
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>100W PD</strong>
+            <span>USB-C Fast Charging</span>
+          </div>
+          <div class="metric">
+            <strong>4K / 8K</strong>
+            <span>HDMI &amp; DisplayPort Video</span>
+          </div>
+          <div class="metric">
+            <strong>Shielded</strong>
+            <span>E-Marker &amp; EMI Protection</span>
+          </div>
+        </div>
       </div>
-      <h1>Precision Charging &amp; Everyday Hardware Built to Last.</h1>
-      <p>
-        Lumio Innovations designs and delivers reliable consumer electronics accessories under our flagship brand, <strong>Andrix</strong>—engineered for safety, durability, and transparent power delivery.
-      </p>
-      <div class="cta-group">
-        <a href="mailto:sourcing@lumioinnovations.com?subject=OEM%20%2F%20Partnership%20Inquiry%20-%20Lumio%20Innovations" class="btn btn-primary">
-          Partner &amp; Supplier Inquiries
-        </a>
-        <a href="#contact" class="btn btn-secondary">
-          Contact Us
-        </a>
+
+      <!-- Visual Telemetry Preview Card -->
+      <div class="telemetry-card">
+        <div class="telemetry-top">
+          <span>WAHT CONNECTIVITY SERIES</span>
+          <span class="live-badge">POWER + DISPLAY</span>
+        </div>
+
+        <div class="led-screen">
+          <div class="led-brand">WAHT</div>
+          <div class="led-digits">100W &bull; 8K</div>
+          <div class="led-sub">USB-C PD Telemetry &bull; HDMI &bull; DisplayPort</div>
+        </div>
+
+        <div class="telemetry-rows">
+          <div class="t-row">
+            <span>Charging Lineup</span>
+            <span>100W LED USB-C to USB-C</span>
+          </div>
+          <div class="t-row">
+            <span>Display Interconnects</span>
+            <span>HDMI, DP to USB-C, DP to DP</span>
+          </div>
+          <div class="t-row">
+            <span>Build Standard</span>
+            <span>Braided Jackets &amp; Alloy Shells</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- About Lumio Innovations -->
-  <section id="about">
+  <!-- Complete Product Lineup Section -->
+  <section id="products">
     <div class="container">
-      <div class="section-label">About Us</div>
-      <h2 class="section-title">Focused Hardware, Strict Quality Control</h2>
-      <p class="section-desc">
-        At Lumio Innovations, we believe everyday tech accessories shouldn't be disposable. We partner with certified manufacturing facilities and test every batch for thermal stability, connector endurance, and real-world charging performance.
-      </p>
+      <div class="section-header">
+        <div class="section-label">Product Catalog</div>
+        <h2 class="section-title">Precision Cables &amp; Connectivity Essentials</h2>
+        <p class="section-desc">
+          From 100W laptop fast charging to high-refresh 4K and 8K monitor setups, WAHT builds dependable daily interconnects for modern workspaces, gaming rigs, and home entertainment systems.
+        </p>
+      </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <h3>Verified Components</h3>
-          <p>Built with certified E-Marker power negotiation chips and heavy-gauge tinned copper cores for stable high-wattage delivery.</p>
+      <div class="catalog-grid">
+        <!-- Product 1: USB-C to USB-C -->
+        <div class="product-card featured">
+          <div>
+            <div class="card-top">
+              <div class="product-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <span class="tag-chip">Flagship Launch</span>
+            </div>
+            <h3>USB-C to USB-C Cables (100W LED)</h3>
+            <p>High-density braided Power Delivery cables with an integrated digital wattage display and E-Marker chip for laptops, tablets, and phones.</p>
+          </div>
+          <ul class="mini-specs">
+            <li>Up to 100W (20V / 5A) USB Power Delivery</li>
+            <li>Live LED wattage readout at the connector</li>
+            <li>Smart E-Marker voltage &amp; thermal protection</li>
+          </ul>
         </div>
-        <div class="card">
-          <h3>Transparent Performance</h3>
-          <p>Real-time telemetry and honest specifications—so you know the exact charging speed reaching your laptop, tablet, or phone.</p>
+
+        <!-- Product 2: HDMI Cables -->
+        <div class="product-card">
+          <div>
+            <div class="card-top">
+              <div class="product-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 18v3"/>
+                </svg>
+              </div>
+              <span class="tag-chip">Display Series</span>
+            </div>
+            <h3>Ultra High-Speed HDMI Cables</h3>
+            <p>High-bandwidth HDMI interconnects built for 4K/8K monitors, MiniLED/OLED TVs, soundbars, and current-generation gaming consoles.</p>
+          </div>
+          <ul class="mini-specs">
+            <li>Supports 4K@120Hz &amp; 8K@60Hz resolution</li>
+            <li>eARC, Dynamic HDR10+, Dolby Vision &amp; VRR</li>
+            <li>Triple-layer EMI shielding &amp; corrosion-resistant plugs</li>
+          </ul>
         </div>
-        <div class="card">
-          <h3>India-First Support</h3>
-          <p>Direct customer assistance and hassle-free warranty replacements backed by Lumio Innovations.</p>
+
+        <!-- Product 3: DP to USB-C -->
+        <div class="product-card">
+          <div>
+            <div class="card-top">
+              <div class="product-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12h16M15 7l5 5-5 5M9 17l-5-5 5-5"/>
+                </svg>
+              </div>
+              <span class="tag-chip">Workstation Series</span>
+            </div>
+            <h3>DisplayPort (DP) to USB-C Cables</h3>
+            <p>Direct single-cable video links connecting MacBooks, Windows ultrabooks, and iPads directly to DisplayPort monitors without bulky adapters.</p>
+          </div>
+          <ul class="mini-specs">
+            <li>Supports up to 4K@144Hz / 8K@60Hz (DP Alt Mode)</li>
+            <li>Plug-and-play multi-monitor &amp; clamshell desk setups</li>
+            <li>Reinforced strain relief &amp; aluminum connector shells</li>
+          </ul>
+        </div>
+
+        <!-- Product 4: DP to DP Cables -->
+        <div class="product-card">
+          <div>
+            <div class="card-top">
+              <div class="product-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </div>
+              <span class="tag-chip">Pro Display</span>
+            </div>
+            <h3>DisplayPort (DP) to DP Cables</h3>
+            <p>High-refresh workstation and gaming display cables engineered for tear-free frame pacing, multi-stream daisy chaining, and color-accurate panels.</p>
+          </div>
+          <ul class="mini-specs">
+            <li>High Bit Rate bandwidth for 144Hz / 165Hz / 240Hz</li>
+            <li>Supports Adaptive-Sync, G-Sync &amp; FreeSync</li>
+            <li>Snug latch-free / quick-release connector housing</li>
+          </ul>
+        </div>
+
+        <!-- Product 5: Hubs & Accessories (Covering "etc.") -->
+        <div class="product-card">
+          <div>
+            <div class="card-top">
+              <div class="product-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <path d="M9 9h6v6H9z"/>
+                </svg>
+              </div>
+              <span class="tag-chip">Desk Expansion</span>
+            </div>
+            <h3>USB-C Hubs, Adapters &amp; Accessories</h3>
+            <p>Compact multi-port USB-C docking hubs, USB-C to HDMI adapters, and everyday charging accessories designed to declutter hybrid workstations.</p>
+          </div>
+          <ul class="mini-specs">
+            <li>6-in-1 USB-C hubs with 4K HDMI &amp; 100W PD pass-through</li>
+            <li>Heat-dissipating anodized aluminum enclosures</li>
+            <li>Tangle-free travel-ready form factors</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Flagship Product Section -->
-  <section id="product" class="product-section">
-    <div class="container product-grid">
-      <div class="product-visual">
-        <!-- REPLACE: Swap this visual card with <img src="assets/andrix-100w-cable.png" alt="Andrix 100W LED USB-C Cable" style="max-width:100%; border-radius:12px;"> once product photos are ready -->
-        <div class="andrix-tag">ANDRIX • SERIES 01</div>
-        <div class="watt-readout">100W PD</div>
-        <p>Live Digital Wattage LED Display • USB-C to USB-C</p>
+  <!-- Engineering & Quality Philosophy -->
+  <section id="engineering" class="engineering-band">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Engineering Standards</div>
+        <h2 class="section-title">Built for Signal Integrity &amp; Thermal Safety</h2>
+        <p class="section-desc">
+          Whether carrying 100W of sustained charging current or multi-gigabit 4K/8K display signals, poor shielding and thin conductors cause flicker, dropouts, and heat. Every WAHT product is specified to prevent them.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Live Wattage Telemetry</h3>
+          <p>Integrated LED wattage meters on flagship USB-C cables confirm real-time charging speed at a glance—no separate inline tester required.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6"/>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+            </svg>
+          </div>
+          <h3>Smart Protocol &amp; E-Marker ICs</h3>
+          <p>Dedicated controller chips handle USB Power Delivery negotiation and DisplayPort Alt Mode handshakes smoothly across macOS, Windows, iOS, and Android.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Triple-Shielded Conductors</h3>
+          <p>Tinned-copper cores paired with foil and braided shielding reduce electromagnetic interference (EMI) for artifact-free high-refresh video.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3>Batch-Inspected Quality</h3>
+          <p>Production lots are inspected by Lumio Innovations for connector fit, sustained load stability, and bend durability before dispatch across India.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Product Showcase -->
+  <section id="flagship">
+    <div class="container product-layout">
+      <div class="product-media-box">
+        <!-- REPLACE: Swap the .product-stage div below with your studio product image: <img src="assets/waht-100w-cable.jpg" alt="WAHT 100W LED Display USB-C Cable" style="width:100%; border-radius:12px; margin-bottom:24px;"> -->
+        <div class="product-stage">
+          <div class="stage-tag">FIRST RELEASE &bull; WAHT SERIES 01</div>
+          <div class="stage-title">WAHT 100W LED USB-C Cable</div>
+          <p class="stage-sub">Our Debut Product &mdash; Followed by HDMI &amp; DisplayPort Lineups</p>
+        </div>
+
+        <div class="compat-title">Cross-Ecosystem Compatibility Across WAHT Cables</div>
+        <div class="compat-pills">
+          <span class="compat-pill">MacBook Pro &amp; Air</span>
+          <span class="compat-pill">Windows USB-C Laptops</span>
+          <span class="compat-pill">4K / 8K IPS &amp; OLED Monitors</span>
+          <span class="compat-pill">MiniLED &amp; OLED Smart TVs</span>
+          <span class="compat-pill">iPhone 15–18 &amp; iPad Pro</span>
+          <span class="compat-pill">Galaxy S Ultra &amp; Pixel</span>
+          <span class="compat-pill">PS5, Xbox &amp; Handheld PCs</span>
+        </div>
       </div>
 
       <div>
-        <div class="section-label">Flagship Launch</div>
-        <h2 class="section-title">Andrix 100W LED Display USB-C Cable</h2>
-        <p class="section-desc" style="margin-bottom: 16px;">
-          Our debut release combines high-density braided durability with an integrated digital power meter built directly into the connector housing.
+        <div class="section-label">Flagship Spotlight</div>
+        <h2 class="section-title">WAHT 100W LED Display USB-C to USB-C Cable</h2>
+        <p class="section-desc">
+          Launching first in our connectivity lineup, the WAHT 100W cable pairs a reinforced braided jacket with an integrated digital power meter so you can verify fast charging in real time.
         </p>
 
-        <ul class="spec-list">
-          <li><span class="spec-check">✓</span> <span><strong>Up to 100W (20V/5A) Fast Charging:</strong> Powers MacBooks, USB-C laptops, tablets, and flagship smartphones.</span></li>
-          <li><span class="spec-check">✓</span> <span><strong>Real-Time Wattage Display:</strong> Integrated LED readout shows live charging output at a glance.</span></li>
-          <li><span class="spec-check">✓</span> <span><strong>Smart E-Marker Chip:</strong> Automatically regulates voltage and current to protect device batteries.</span></li>
-          <li><span class="spec-check">✓</span> <span><strong>Reinforced Braided Jacket:</strong> Engineered to resist daily bending, tangling, and fraying.</span></li>
-        </ul>
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>Brand &amp; Parent</th>
+              <td>WAHT (by Lumio Innovations)</td>
+            </tr>
+            <tr>
+              <th>Core Lineup</th>
+              <td>USB-C to C, HDMI, DP to USB-C, DP to DP &amp; Hubs</td>
+            </tr>
+            <tr>
+              <th>Flagship Power Rating</th>
+              <td>Up to 100W (20V / 5A USB Power Delivery)</td>
+            </tr>
+            <tr>
+              <th>Built-In Intelligence</th>
+              <td>E-Marker IC + Live Digital Wattage Display</td>
+            </tr>
+            <tr>
+              <th>Data Transfer Rate</th>
+              <td>Up to 480 Mbps (USB 2.0)</td>
+            </tr>
+            <tr>
+              <th>Outer Construction</th>
+              <td>High-Density Braided Nylon + Alloy Housings</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq-band">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Common Questions</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Is a 100W USB-C cable safe to use with a 20W or 45W smartphone?</summary>
+          <p>Yes. The built-in E-Marker chip negotiates with your power adapter and phone so the device draws only the exact voltage and current it supports—never pushing 100W into a lower-wattage phone.</p>
+        </details>
+
+        <details>
+          <summary>Will the DP to USB-C cable work with any USB-C port on my laptop or phone?</summary>
+          <p>To output video over a DP to USB-C cable, your device's USB-C port must support <strong>DisplayPort Alt Mode (DP Alt Mode)</strong> or Thunderbolt. Most modern MacBooks, iPad Pros, Windows ultrabooks, and flagship USB-C phones support DP Alt Mode; check your device's port specifications if unsure.</p>
+        </details>
+
+        <details>
+          <summary>When should I choose DisplayPort (DP) vs. HDMI for an external monitor?</summary>
+          <p>DisplayPort (DP to DP or DP to USB-C) is typically preferred for PC monitors, multi-display workstations, and high-refresh gaming setups (144Hz–240Hz with Adaptive-Sync), while Ultra High-Speed HDMI is ideal for 4K/8K TVs, consoles, and soundbars using eARC.</p>
+        </details>
+
+        <details>
+          <summary>How can OEM partners, distributors, or corporate buyers connect with Lumio Innovations?</summary>
+          <p>Manufacturing partners, B2B buyers, and retailers can email our team directly at <strong>sourcing@lumioinnovations.com</strong> or message us on WhatsApp at <strong>+91 7907893388</strong>.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -466,33 +1171,37 @@
   <!-- Contact Section -->
   <section id="contact">
     <div class="container">
-      <div class="section-label">Get in Touch</div>
-      <h2 class="section-title">Corporate &amp; Trade Contact</h2>
-      <p class="section-desc">
-        For OEM manufacturing discussions, retail distribution, or general inquiries, reach our team directly.
-      </p>
+      <div class="section-header">
+        <div class="section-label">Contact Us</div>
+        <h2 class="section-title">Corporate, Trade &amp; Customer Support</h2>
+        <p class="section-desc">
+          Reach out to Lumio Innovations for product support, retail distribution, bulk corporate orders, or OEM manufacturing inquiries.
+        </p>
+      </div>
 
       <div class="contact-grid">
-        <div class="contact-item">
-          <strong>General &amp; Customer Support</strong>
+        <div class="contact-card">
+          <small>General &amp; Customer Support</small>
           <a href="mailto:contact@lumioinnovations.com">contact@lumioinnovations.com</a>
         </div>
 
-        <div class="contact-item">
-          <strong>Vendor &amp; OEM Sourcing</strong>
+        <div class="contact-card">
+          <small>OEM &amp; Vendor Sourcing</small>
           <a href="mailto:sourcing@lumioinnovations.com">sourcing@lumioinnovations.com</a>
         </div>
 
-        <div class="contact-item">
-          <strong>Business Phone / WhatsApp</strong>
-          <!-- REPLACE: Add your Jio business number below -->
-          <span>+91 XXXXX XXXXX</span>
+        <div class="contact-card">
+          <small>Phone &amp; WhatsApp Business</small>
+          <a href="tel:+917907893388">+91 7907893388</a>
+          <div class="contact-sub-links">
+            <a href="https://wa.me/917907893388" target="_blank" rel="noopener noreferrer">Chat on WhatsApp &rarr;</a>
+          </div>
         </div>
 
-        <div class="contact-item">
-          <strong>Registered Office</strong>
-          <!-- REPLACE: Add your coworking office address once finalized -->
-          <span>Kerala, India (Office address updating soon)</span>
+        <div class="contact-card">
+          <small>Registered Office</small>
+          <!-- REPLACE: Add your coworking office address once signed -->
+          <p>Kerala, India</p>
         </div>
       </div>
     </div>
@@ -500,13 +1209,26 @@
 
   <!-- Footer -->
   <footer>
-    <div class="container footer-inner">
-      <div>
-        <span class="footer-brand">Lumio Innovations</span> &middot; Brand: <strong>Andrix</strong>
-        <!-- REPLACE: Add CIN and GSTIN here after incorporation -->
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-title">WAHT &bull; Lumio Innovations</div>
+          <!-- REPLACE: Update to "Lumio Innovations Private Limited" and add CIN / GSTIN after registration -->
+          <div>USB-C Charging, HDMI, DisplayPort &amp; Connectivity Accessories &bull; India</div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#products">Products</a>
+          <a href="#engineering">Engineering</a>
+          <a href="#flagship">WAHT 100W</a>
+          <a href="#faq">FAQ</a>
+          <a href="tel:+917907893388">+91 7907893388</a>
+        </div>
       </div>
-      <div>
-        &copy; 2026 Lumio Innovations. All rights reserved.
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Lumio Innovations. All rights reserved.</div>
+        <div>Brand: <strong>WAHT</strong></div>
       </div>
     </div>
   </footer>
