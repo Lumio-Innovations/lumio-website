@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumio Innovations — Consumer electronics and precision charging accessories under the brand Andrix." />
+  <title>Lumio Innovations | Brand: Andrix</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-dark: #0f172a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --badge-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 76px;
+      background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      background: var(--surface);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 660px;
+      margin-bottom: 40px;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .card h3 {
+      font-size: 1.0625rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    /* Product Showcase */
+    .product-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .product-visual {
+      background: var(--surface-dark);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      border: 1px solid #1e293b;
+    }
+
+    .andrix-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 16px;
+    }
+
+    .watt-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.04em;
+      margin: 12px 0;
+    }
+
+    .product-visual p {
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin-top: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .spec-check {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .contact-item {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface-dark);
+      color: #94a3b8;
+      padding: 40px 0;
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 64px 0 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand-lockup">
+        <!-- REPLACE: Swap this SVG placeholder with <img src="assets/lumio-logo.png" alt="Lumio Innovations" height="36"> once uploaded -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#2563EB"/>
+          <path d="M12 10V26H24" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="23" cy="13" r="2.5" fill="#93C5FD"/>
+        </svg>
+        <div>
+          <!-- REPLACE: Update to "Lumio Innovations Private Limited" once COI is issued -->
+          <span class="brand-name">Lumio Innovations</span>
+          <span class="brand-sub">Home of Andrix</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#product">Andrix Flagship</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        Launching Soon in India
+      </div>
+      <h1>Precision Charging &amp; Everyday Hardware Built to Last.</h1>
+      <p>
+        Lumio Innovations designs and delivers reliable consumer electronics accessories under our flagship brand, <strong>Andrix</strong>—engineered for safety, durability, and transparent power delivery.
+      </p>
+      <div class="cta-group">
+        <a href="mailto:sourcing@lumioinnovations.com?subject=OEM%20%2F%20Partnership%20Inquiry%20-%20Lumio%20Innovations" class="btn btn-primary">
+          Partner &amp; Supplier Inquiries
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Lumio Innovations -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Focused Hardware, Strict Quality Control</h2>
+      <p class="section-desc">
+        At Lumio Innovations, we believe everyday tech accessories shouldn't be disposable. We partner with certified manufacturing facilities and test every batch for thermal stability, connector endurance, and real-world charging performance.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Verified Components</h3>
+          <p>Built with certified E-Marker power negotiation chips and heavy-gauge tinned copper cores for stable high-wattage delivery.</p>
+        </div>
+        <div class="card">
+          <h3>Transparent Performance</h3>
+          <p>Real-time telemetry and honest specifications—so you know the exact charging speed reaching your laptop, tablet, or phone.</p>
+        </div>
+        <div class="card">
+          <h3>India-First Support</h3>
+          <p>Direct customer assistance and hassle-free warranty replacements backed by Lumio Innovations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Product Section -->
+  <section id="product" class="product-section">
+    <div class="container product-grid">
+      <div class="product-visual">
+        <!-- REPLACE: Swap this visual card with <img src="assets/andrix-100w-cable.png" alt="Andrix 100W LED USB-C Cable" style="max-width:100%; border-radius:12px;"> once product photos are ready -->
+        <div class="andrix-tag">ANDRIX • SERIES 01</div>
+        <div class="watt-readout">100W PD</div>
+        <p>Live Digital Wattage LED Display • USB-C to USB-C</p>
+      </div>
+
+      <div>
+        <div class="section-label">Flagship Launch</div>
+        <h2 class="section-title">Andrix 100W LED Display USB-C Cable</h2>
+        <p class="section-desc" style="margin-bottom: 16px;">
+          Our debut release combines high-density braided durability with an integrated digital power meter built directly into the connector housing.
+        </p>
+
+        <ul class="spec-list">
+          <li><span class="spec-check">✓</span> <span><strong>Up to 100W (20V/5A) Fast Charging:</strong> Powers MacBooks, USB-C laptops, tablets, and flagship smartphones.</span></li>
+          <li><span class="spec-check">✓</span> <span><strong>Real-Time Wattage Display:</strong> Integrated LED readout shows live charging output at a glance.</span></li>
+          <li><span class="spec-check">✓</span> <span><strong>Smart E-Marker Chip:</strong> Automatically regulates voltage and current to protect device batteries.</span></li>
+          <li><span class="spec-check">✓</span> <span><strong>Reinforced Braided Jacket:</strong> Engineered to resist daily bending, tangling, and fraying.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Corporate &amp; Trade Contact</h2>
+      <p class="section-desc">
+        For OEM manufacturing discussions, retail distribution, or general inquiries, reach our team directly.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <strong>General &amp; Customer Support</strong>
+          <a href="mailto:contact@lumioinnovations.com">contact@lumioinnovations.com</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Vendor &amp; OEM Sourcing</strong>
+          <a href="mailto:sourcing@lumioinnovations.com">sourcing@lumioinnovations.com</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Business Phone / WhatsApp</strong>
+          <!-- REPLACE: Add your Jio business number below -->
+          <span>+91 XXXXX XXXXX</span>
+        </div>
+
+        <div class="contact-item">
+          <strong>Registered Office</strong>
+          <!-- REPLACE: Add your coworking office address once finalized -->
+          <span>Kerala, India (Office address updating soon)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Lumio Innovations</span> &middot; Brand: <strong>Andrix</strong>
+        <!-- REPLACE: Add CIN and GSTIN here after incorporation -->
+      </div>
+      <div>
+        &copy; 2026 Lumio Innovations. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
